@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lucene-tutorial
+  labels:
+    app: lucene-tutorial
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: lucene-tutorial
+  template:
+    metadata:
+      labels:
+        app: lucene-tutorial
+    spec:
+      containers:
+        - name: web
+          image: lucene-tutorial:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 48927
+              protocol: TCP
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 20
+            timeoutSeconds: 2
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: lucene-tutorial
+  labels:
+    app: lucene-tutorial
+spec:
+  type: ClusterIP
+  selector:
+    app: lucene-tutorial
+  ports:
+    - name: http
+      port: 48927
+      targetPort: http
+      protocol: TCP

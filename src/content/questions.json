@@ -1,0 +1,383 @@
+[
+  {
+    "id": "term-query-1",
+    "topicId": 1,
+    "text": "Что произойдёт, если при индексации поля не указать Field.Store.YES, а потом попытаться извлечь его значение через StoredFields?",
+    "options": [
+      "Будет возвращена пустая строка",
+      "Будет возвращён null",
+      "Будет выброшено исключение IndexNotFoundException",
+      "Будет возвращено исходное содержимое поля"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "term-query-2",
+    "topicId": 1,
+    "text": "По какой формуле IndexSearcher по умолчанию вычисляет score документа в TermQuery?",
+    "options": ["TF-IDF", "PageRank", "BM25", "Cosine similarity"],
+    "correctIndex": 2
+  },
+  {
+    "id": "term-query-3",
+    "topicId": 1,
+    "text": "Что делает вызов DirectoryReader.open(writer) с точки зрения видимости данных?",
+    "options": [
+      "Открывает живое представление, которое автоматически видит новые документы",
+      "Делает flush и возвращает snapshot — последующие записи через writer не видны",
+      "Принудительно вызывает merge всех сегментов",
+      "Удаляет write.lock и закрывает writer"
+    ],
+    "correctIndex": 1
+  },
+
+  {
+    "id": "text-analysis-1",
+    "topicId": 2,
+    "text": "Какие компоненты входят в StandardAnalyzer?",
+    "options": [
+      "WhitespaceTokenizer + LowerCaseFilter",
+      "StandardTokenizer + LowerCaseFilter + StopFilter",
+      "KeywordTokenizer + StopFilter",
+      "NGramTokenizer + LowerCaseFilter"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "text-analysis-2",
+    "topicId": 2,
+    "text": "Что произойдёт с positionIncrement у токена, если перед ним стояло удалённое стоп-слово?",
+    "options": [
+      "Останется равным 1",
+      "Станет равным 0",
+      "Увеличится (например, до 2), чтобы сохранить позиционную информацию",
+      "Будет установлено в -1"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "text-analysis-3",
+    "topicId": 2,
+    "text": "Какой атрибут токена хранит сам текст токена (например, «fox»)?",
+    "options": [
+      "OffsetAttribute",
+      "TypeAttribute",
+      "PositionIncrementAttribute",
+      "CharTermAttribute"
+    ],
+    "correctIndex": 3
+  },
+
+  {
+    "id": "boolean-queries-1",
+    "topicId": 3,
+    "text": "В чём ключевое отличие FILTER от MUST в BooleanQuery?",
+    "options": [
+      "FILTER обязателен и влияет на score, MUST — нет",
+      "FILTER обязателен, но не влияет на score; MUST обязателен и влияет на score",
+      "FILTER исключает документы, MUST — включает",
+      "FILTER применяется только к числовым полям"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "boolean-queries-2",
+    "topicId": 3,
+    "text": "Как в BooleanQuery выразить логическое OR?",
+    "options": [
+      "Несколько MUST-клауз",
+      "Несколько FILTER-клауз",
+      "Несколько SHOULD-клауз",
+      "Использовать оператор Occur.OR"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "boolean-queries-3",
+    "topicId": 3,
+    "text": "Что обязательно должно совпасть в BooleanQuery, состоящем только из SHOULD-клауз?",
+    "options": [
+      "Все клаузы",
+      "Хотя бы одна клауза",
+      "Ни одна не обязательна — все документы попадают в результат",
+      "Ровно одна клауза"
+    ],
+    "correctIndex": 1
+  },
+
+  {
+    "id": "index-structure-1",
+    "topicId": 4,
+    "text": "Какой файл содержит словарь термов и postings (списки документов с частотами и позициями)?",
+    "options": [".fld", ".pst", ".dat", ".dim"],
+    "correctIndex": 1
+  },
+  {
+    "id": "index-structure-2",
+    "topicId": 4,
+    "text": "Какой тип хранения организован как «field → docs»?",
+    "options": [
+      "Indexed (Postings)",
+      "Stored Fields",
+      "Doc Values",
+      "Term Vectors"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "index-structure-3",
+    "topicId": 4,
+    "text": "Зачем нужен SimpleTextCodec?",
+    "options": [
+      "Для production, где важна максимальная скорость",
+      "Для шифрования файлов индекса",
+      "Для обучения и отладки — записывает индекс в человекочитаемом текстовом виде",
+      "Для уменьшения размера индекса в 5–10 раз"
+    ],
+    "correctIndex": 2
+  },
+
+  {
+    "id": "low-level-access-1",
+    "topicId": 5,
+    "text": "Что такое сегмент (segment) в Lucene?",
+    "options": [
+      "Изменяемая часть индекса, обновляемая при каждой записи",
+      "Кэш термов в памяти",
+      "Неизменяемая часть индекса, создаваемая при flush/commit",
+      "Виртуальная партиция, существующая только во время поиска"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "low-level-access-2",
+    "topicId": 5,
+    "text": "В каком виде хранятся термы внутри Lucene?",
+    "options": [
+      "Как Java-строки (java.lang.String)",
+      "Как массивы char",
+      "Как UTF-8 байты, доступные через BytesRef",
+      "Как UTF-16 байты"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "low-level-access-3",
+    "topicId": 5,
+    "text": "Что возвращает PostingsEnum.nextDoc(), когда документов больше нет?",
+    "options": [
+      "-1",
+      "0",
+      "Integer.MAX_VALUE",
+      "DocIdSetIterator.NO_MORE_DOCS"
+    ],
+    "correctIndex": 3
+  },
+
+  {
+    "id": "doc-values-1",
+    "topicId": 6,
+    "text": "Для каких задач Doc Values подходят лучше всего?",
+    "options": [
+      "Полнотекстовый поиск по терму",
+      "Извлечение оригинальных значений полей одного документа",
+      "Сортировка, агрегации и пользовательский скоринг",
+      "Хранение бинарных файлов"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "doc-values-2",
+    "topicId": 6,
+    "text": "Какой тип Doc Values нужен, чтобы хранить несколько числовых значений на документ с возможностью сортировки?",
+    "options": [
+      "NumericDocValuesField",
+      "SortedNumericDocValuesField",
+      "BinaryDocValuesField",
+      "SortedDocValuesField"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "doc-values-3",
+    "topicId": 6,
+    "text": "Какую стратегию Lucene выберет в IndexOrDocValuesQuery, если основной AND-запрос уже сильно фильтрует выборку?",
+    "options": [
+      "Использует point-индекс — там быстрее",
+      "Использует doc values — последовательный проход по небольшому числу документов",
+      "Всегда использует обе стратегии и пересекает результаты",
+      "Падает с исключением — нужно выбрать вручную"
+    ],
+    "correctIndex": 1
+  },
+
+  {
+    "id": "numeric-points-1",
+    "topicId": 7,
+    "text": "Какая структура данных используется для индексации числовых полей в Lucene?",
+    "options": [
+      "Хеш-таблица",
+      "Block K-d дерево",
+      "B+ дерево",
+      "LSM-tree"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "numeric-points-2",
+    "topicId": 7,
+    "text": "Что означает отношение CELL_INSIDE_QUERY при обходе K-d дерева?",
+    "options": [
+      "Узел частично пересекается с запросом — нужно спускаться глубже",
+      "Узел полностью за пределами диапазона — пропускаем",
+      "Весь узел целиком попадает в диапазон — все документы совпадают",
+      "Ошибка обхода — узел повреждён"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "numeric-points-3",
+    "topicId": 7,
+    "text": "Сколько документов может содержать листовой узел K-d дерева в Lucene?",
+    "options": ["до 64", "до 256", "до 512", "не ограничено"],
+    "correctIndex": 2
+  },
+
+  {
+    "id": "combined-fields-1",
+    "topicId": 8,
+    "text": "Какую проблему решает CombinedFieldQuery?",
+    "options": [
+      "Поиск по одному полю при множестве термов",
+      "Объединение term frequency из нескольких полей для единообразного BM25-ранжирования",
+      "Параллельное выполнение запросов в разных потоках",
+      "Снижение размера индекса при дублирующихся полях"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "combined-fields-2",
+    "topicId": 8,
+    "text": "Как CombinedFieldQuery «видит» поля при подсчёте релевантности?",
+    "options": [
+      "Считает их полностью независимо друг от друга",
+      "Объединяет term frequency так, словно все указанные поля — одно большое текстовое поле",
+      "Берёт максимальный score среди полей",
+      "Игнорирует все поля, кроме первого"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "combined-fields-3",
+    "topicId": 8,
+    "text": "Как задать большую важность совпадениям в поле title?",
+    "options": [
+      "builder.setPriority(\"title\", 2)",
+      "builder.addField(\"title\", 2.0f)",
+      "builder.boost(2.0f).addField(\"title\")",
+      "Это невозможно — все поля равноправны"
+    ],
+    "correctIndex": 1
+  },
+
+  {
+    "id": "function-score-1",
+    "topicId": 9,
+    "text": "Что делает FunctionScoreQuery?",
+    "options": [
+      "Заменяет базовый Query на агрегацию",
+      "Подменяет формулу вычисления score у документов, отобранных базовым запросом",
+      "Запрещает использовать BM25 во всём индексе",
+      "Кэширует результаты предыдущих запросов"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "function-score-2",
+    "topicId": 9,
+    "text": "Что определяет базовый Query внутри FunctionScoreQuery?",
+    "options": [
+      "Какие документы попадут в результат (matching)",
+      "Как вычислять score",
+      "Порядок сортировки",
+      "Список полей, которые нужно вернуть"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "function-score-3",
+    "topicId": 9,
+    "text": "Из каких источников может брать значения DoubleValuesSource для ранжирования?",
+    "options": [
+      "Только из stored fields",
+      "Только из postings",
+      "Из числовых doc values и числовых полей (например, FloatField)",
+      "Только из norms"
+    ],
+    "correctIndex": 2
+  },
+
+  {
+    "id": "knn-search-1",
+    "topicId": 10,
+    "text": "Какие метрики поддерживает VectorSimilarityFunction в Lucene?",
+    "options": [
+      "Только EUCLIDEAN",
+      "EUCLIDEAN, DOT_PRODUCT, COSINE",
+      "Только COSINE и MANHATTAN",
+      "JACCARD и HAMMING"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "knn-search-2",
+    "topicId": 10,
+    "text": "Что параметр k в KnnFloatVectorQuery определяет?",
+    "options": [
+      "Размерность вектора",
+      "Количество ближайших соседей, которые надо вернуть",
+      "Количество шардов индекса",
+      "Глубину обхода HNSW-графа"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "knn-search-3",
+    "topicId": 10,
+    "text": "Какой score получит документ с вектором, идентичным вектору запроса, при метрике EUCLIDEAN?",
+    "options": ["0.0", "0.5", "1.0", "Зависит от размерности"],
+    "correctIndex": 2
+  },
+
+  {
+    "id": "aggregations-1",
+    "topicId": 11,
+    "text": "Какой интерфейс Lucene лежит в основе как сбора top-N документов, так и агрегаций?",
+    "options": ["Query", "Weight", "Collector", "Scorer"],
+    "correctIndex": 2
+  },
+  {
+    "id": "aggregations-2",
+    "topicId": 11,
+    "text": "Зачем нужен CollectorManager?",
+    "options": [
+      "Чтобы распределять запросы по нодам кластера",
+      "Чтобы создавать отдельный Collector на поток и затем объединять их результаты в reduce",
+      "Чтобы кэшировать результаты предыдущих агрегаций",
+      "Чтобы автоматически выбирать между BM25 и FunctionScoreQuery"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "aggregations-3",
+    "topicId": 11,
+    "text": "Откуда внутри LeafCollector.collect(docId) удобнее всего читать значение поля для бакетизации?",
+    "options": [
+      "Из stored fields через storedFields().document(docId)",
+      "Из postings через TermsEnum",
+      "Из doc values (например, getSortedNumericDocValues)",
+      "Из norms через getNormValues"
+    ],
+    "correctIndex": 2
+  }
+]
